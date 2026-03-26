@@ -1,0 +1,271 @@
+
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Title</title>#}
+{#</head>#}
+{#<body>#}
+{#the amount of words is {{ amount }}#}
+{#you have typed {{ text }}#}
+{#</body>#}
+{#</html>#}
+{#{% for post in posts %}#}
+{#    <a href="post/{{ post }}"> post</a>#}
+{#{% endfor %}#}
+<!--<h2>Co-Traveller Matches</h2>-->
+
+<!--<table border="1" cellpadding="8" cellspacing="0">-->
+<!--    <thead>-->
+<!--        <tr>-->
+<!--            <th>#</th>-->
+<!--            <th>Passenger Name</th>-->
+<!--            <th>Contact Number</th>-->
+<!--            <th>Source</th>-->
+<!--            <th>Destination</th>-->
+<!--            <th>Train No</th>-->
+<!--            <th>Journey Date</th>-->
+<!--            <th>Arrival Time</th>-->
+<!--            <th>journey end date</th>-->
+<!--            <th>destination Time</th>-->
+
+<!--        </tr>-->
+<!--    </thead>-->
+
+<!--    <tbody>-->
+<!--        {% for m in matches %}-->
+<!--        <tr>-->
+<!--            <td>{{ forloop.counter }}</td>-->
+<!--            <td>{{ m.user.username }}</td>-->
+<!--            <td>{{ m.phone_no }}</td>-->
+<!--            <td>{{ m.sourcestation }}</td>-->
+<!--            <td>{{ m.destinationstation }}</td>-->
+<!--            <td>{{ m.train_no }}</td>-->
+<!--            <td>{{ m.journeystartdate }}</td>-->
+<!--            <td>{{ m.arrivaltime }}</td>-->
+<!--            <td>{{ m.journeyenddate }}</td>-->
+<!--            <td>{{ m.destinationtime }}</td>-->
+<!--        </tr>-->
+<!--        {% empty %}-->
+<!--        <tr>-->
+<!--            <td colspan="8">No matching co-travellers found</td>-->
+<!--        </tr>-->
+<!--        {% endfor %}-->
+
+
+<!--    </tbody>-->
+<!--</table>-->
+
+<!--        {% for m in near %}-->
+<!--        <tr>-->
+<!--            <td>{{ forloop.counter }}</td>-->
+<!--            <td>{{ m.user.username }}</td>-->
+<!--            <td>{{ m.phone_no }}</td>-->
+<!--            <td>{{ m.sourcestation }}</td>-->
+<!--            <td>{{ m.destinationstation }}</td>-->
+<!--            <td>{{ m.train_no }}</td>-->
+<!--            <td>{{ m.journeystartdate }}</td>-->
+<!--            <td>{{ m.arrivaltime }}</td>-->
+<!--            <td>{{ m.journeyenddate }}</td>-->
+<!--            <td>{{ m.destinationtime }}</td>-->
+<!--        </tr>-->
+<!--        {% empty %}-->
+<!--        <tr>-->
+<!--            <td colspan="8">No matching found</td>-->
+<!--        </tr>-->
+<!--        {% endfor %}-->
+
+<!--<h2>{{request.user.username}}</h2>-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Co-Traveller Matches</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        min-height: 100vh;
+        padding: 40px;
+        color: #fff;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 32px;
+        letter-spacing: 1px;
+        animation: slideDown 1s ease;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 14px;
+        overflow: hidden;
+        animation: fadeIn 1.2s ease;
+    }
+
+    thead {
+        background: rgba(0, 0, 0, 0.35);
+    }
+
+    th, td {
+        padding: 14px 12px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    th {
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-size: 13px;
+    }
+
+    tbody tr {
+        transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: scale(1.01);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    tbody tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    td {
+        color: #f1f1f1;
+    }
+
+    .no-data {
+        text-align: center;
+        font-size: 16px;
+        padding: 25px;
+        color: #ffdddd;
+        animation: pulse 1.5s infinite;
+    }
+
+    .user-box {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+        animation: glow 2s infinite alternate;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+        0% { opacity: 0.6; }
+        50% { opacity: 1; }
+        100% { opacity: 0.6; }
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #fff; }
+        to { text-shadow: 0 0 25px #ffd700; }
+    }
+
+    @media (max-width: 900px) {
+        table {
+            font-size: 12px;
+        }
+        th, td {
+            padding: 10px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h2>🚆 Co-Traveller Matches</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Passenger</th>
+            <th>Contact</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Train</th>
+            <th>Start Date</th>
+            <th>Arrival</th>
+            <th>End Date</th>
+            <th>Destination Time</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for m in matches %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ m.user.username }}</td>
+            <td>{{ m.phone_no }}</td>
+            <td>{{ m.sourcestation }}</td>
+            <td>{{ m.destinationstation }}</td>
+            <td>{{ m.train_no }}</td>
+            <td>{{ m.journeystartdate }}</td>
+            <td>{{ m.arrivaltime }}</td>
+            <td>{{ m.journeyenddate }}</td>
+            <td>{{ m.destinationtime }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="10" class="no-data">No matching co-travellers found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br><br>
+
+<!--<table>-->
+<!--    <tbody>-->
+<!--        {% for m in near %}-->
+<!--        <tr>-->
+<!--            <td>{{ forloop.counter }}</td>-->
+<!--            <td>{{ m.user.username }}</td>-->
+<!--            <td>{{ m.phone_no }}</td>-->
+<!--            <td>{{ m.sourcestation }}</td>-->
+<!--            <td>{{ m.destinationstation }}</td>-->
+<!--            <td>{{ m.train_no }}</td>-->
+<!--            <td>{{ m.journeystartdate }}</td>-->
+<!--            <td>{{ m.arrivaltime }}</td>-->
+<!--            <td>{{ m.journeyenddate }}</td>-->
+<!--            <td>{{ m.destinationtime }}</td>-->
+<!--        </tr>-->
+<!--        {% empty %}-->
+<!--        <tr>-->
+<!--            <td colspan="10" class="no-data">No nearby matches found</td>-->
+<!--        </tr>-->
+<!--        {% endfor %}-->
+<!--    </tbody>-->
+<!--</table>-->
+
+<div class="user-box">
+    👤 Logged in as: {{ request.user.username }}
+
+    {% if user.is_authenticated %}
+  <h2>
+    <a href="{% url 'logout' %}">Logout</a>
+</h2>
+  {%endif%}
+</div>
+</body>
+</html>

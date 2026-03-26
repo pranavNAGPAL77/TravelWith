@@ -1,0 +1,671 @@
+{#{% load static %}#}
+{#<link rel="stylesheet" href="{% static 'style.css' %}">#}
+{##}
+{##}
+{#<h1>Hello World5!</h1>#}
+{#<h2>welcome {{ name }}  welcome {{ age }} welcome {{ nationality }}#}
+{#</h2>#}
+{#<form method="post" action="counter">#}
+{#    {% csrf_token %}#}
+{#    <h1>Enter your name:</h1>#}
+{#    {%  for feature in features %}#}
+{#     {{ feature.name }}  {{ feature.id }} {{ feature.is_true }}#}
+{#     {% if feature.is_true == True %}#}
+{#     this feature is true#}
+{#         {%  else  %}#}
+{#         this feature is false#}
+{#     {% endif %}#}
+{#    {{ feature.name }} {{ feature.details }}#}
+{#      {% endfor %}#}
+{#  <p> input your details below</p>#}
+{#{%  if user.is_authenticated %}#}
+{#welcome {{ user.username }}#}
+{#   <a href="logout">logout</a>#}
+{#    {% else %}#}
+{#    <a href="login">login</a>#}
+{#{% endif %}#}
+{##}
+{#<textarea name ="text" placeholder="enter details" rows="25" columns cols="100">#}
+{#</textarea> <br>#}
+{#<input type="submit"/>#}
+{#</form>#}
+{##}
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8" />-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>-->
+<!--  <title>Travel With - Journey & Co-Traveller Match</title>-->
+<!--  <style>-->
+<!--    * {-->
+<!--      margin: 0;-->
+<!--      padding: 0;-->
+<!--      box-sizing: border-box;-->
+<!--      font-family: 'Segoe UI', sans-serif;-->
+<!--    }-->
+
+<!--    body {-->
+<!--      background: linear-gradient(135deg, #1e3c72, #2a5298);-->
+<!--      color: #333;-->
+<!--      padding: 40px 20px;-->
+<!--      animation: fadeIn 1s ease-in;-->
+<!--    }-->
+
+<!--    h1 {-->
+<!--      text-align: center;-->
+<!--      color: #fff;-->
+<!--      margin-bottom: 30px;-->
+<!--      font-size: 2.2rem;-->
+<!--    }-->
+
+<!--    .form-container {-->
+<!--      background-color: rgba(255, 255, 255, 0.95);-->
+<!--      border-radius: 12px;-->
+<!--      padding: 30px;-->
+<!--      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);-->
+<!--      animation: slideUp 0.8s ease-out;-->
+<!--      max-width: 700px;-->
+<!--      margin: auto;-->
+<!--    }-->
+
+<!--    .form-section {-->
+<!--      margin-bottom: 30px;-->
+<!--    }-->
+
+<!--    .form-section h2 {-->
+<!--      margin-bottom: 20px;-->
+<!--      color: #2a5298;-->
+<!--      font-size: 1.5rem;-->
+<!--    }-->
+
+<!--    .form-group {-->
+<!--      margin-bottom: 20px;-->
+<!--    }-->
+
+<!--    label {-->
+<!--      display: block;-->
+<!--      margin-bottom: 6px;-->
+<!--      font-weight: bold;-->
+<!--    }-->
+
+<!--    input {-->
+<!--      width: 100%;-->
+<!--      padding: 12px;-->
+<!--      border: 1px solid #ccc;-->
+<!--      border-radius: 8px;-->
+<!--      font-size: 1rem;-->
+<!--      transition: border-color 0.3s;-->
+<!--    }-->
+
+<!--    input:focus {-->
+<!--      border-color: #2a5298;-->
+<!--      outline: none;-->
+<!--    }-->
+
+<!--    .note {-->
+<!--      font-size: 0.85rem;-->
+<!--      color: #666;-->
+<!--      margin-top: 4px;-->
+<!--    }-->
+
+<!--    .btn {-->
+<!--      display: block;-->
+<!--      width: 100%;-->
+<!--      padding: 14px;-->
+<!--      background-color: #2a5298;-->
+<!--      color: white;-->
+<!--      border: none;-->
+<!--      border-radius: 8px;-->
+<!--      font-size: 1rem;-->
+<!--      cursor: pointer;-->
+<!--      transition: background-color 0.3s, transform 0.2s;-->
+<!--      margin-top: 10px;-->
+<!--    }-->
+
+<!--    .btn:hover {-->
+<!--      background-color: #1e3c72;-->
+<!--      transform: translateY(-2px);-->
+<!--    }-->
+
+<!--    @keyframes fadeIn {-->
+<!--      from { opacity: 0; }-->
+<!--      to { opacity: 1; }-->
+<!--    }-->
+
+<!--    @keyframes slideUp {-->
+<!--      from { transform: translateY(30px); opacity: 0; }-->
+<!--      to { transform: translateY(0); opacity: 1; }-->
+<!--    }-->
+
+<!--    @media (max-width: 600px) {-->
+<!--      .form-container {-->
+<!--        padding: 20px;-->
+<!--      }-->
+<!--    }-->
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--  <h1>Travel With</h1>-->
+<!--  <div class="form-container">-->
+<!--  {% if user.is_authenticated %}-->
+<!--  <h2>-->
+<!--    <a href="{% url 'logout' %}">Logout</a>-->
+<!--</h2>-->
+<!--  {%endif%}-->
+<!--  </div>-->
+<!--  <form class="form-container" method="POST"  action="{% url 'editprof' %}">-->
+<!--      {% csrf_token %}-->
+<!--    &lt;!&ndash; Journey Details &ndash;&gt;-->
+<!--    <div class="form-section">-->
+<!--      <h2>Journey Details</h2>-->
+<!--      <div class="form-group">-->
+<!--        <label for="source_id">Source Station</label>-->
+<!--&lt;!&ndash;          <input type="text" id="source" placeholder="Source Station">&ndash;&gt;-->
+<!--          <input type="text" id="source_id" name="sourcestation" placeholder="Type to search e.g. Jaipur" required autocomplete="on" value="{{details.sourcestation|default:''}}"/>-->
+<!--&lt;!&ndash;<ul id="source-suggestions" style="border:1px solid #ccc; max-height:150px; overflow:auto;"></ul>&ndash;&gt;-->
+<!--      </div>-->
+<!--      <div class="form-group">-->
+<!--        <label for="destination">Destination Station</label>-->
+<!--        <input type="text" id="destination" name="destinationstation" placeholder="Type to search e.g. New Delhi" value="{{details.destinationstation|default:''}}"/>-->
+<!--      </div>-->
+<!--      <div class="form-group">-->
+<!--        <label for="train">Train Number</label>-->
+<!--        <input type="text" id="train" name="train_no" placeholder="e.g. 12980" value="{{details.train_no|default:''}}" />-->
+<!--        <div class="note">Leave empty if you don’t know. Matching still works.</div>-->
+<!--      </div>-->
+<!--      <div class="form-group">-->
+<!--        <label for="journey-date">Journey Date</label>-->
+<!--        <input type="date" id="journey-date" name="journeystartdate" placeholder="dd - mm - yyyy" value="{{details.journeystartdate|default:''}}" />-->
+<!--      </div>-->
+<!--      <div class="form-group">-->
+<!--        <label for="reach-time">Time you will reach source station</label>-->
+<!--        <input type="time" id="reach-time" name="arrivaltime" placeholder="&#45;&#45; : &#45;&#45;"value="{{details.arrivaltime|default:''}}" />-->
+<!--        <div class="note">Matches people reaching around the same time.</div>-->
+<!--      </div>-->
+<!--      <div class="form-group">-->
+<!--        <label for="arrival-time">Arrival time at destination station</label>-->
+<!--        <input type="time" id="arrival-time" name="destinationtime" placeholder="&#45;&#45; : &#45;&#45;" value="{{details.destinationtime|default:''}}"/>-->
+<!--        <div class="note">Used for auto-rickshaw sharing matches.</div>-->
+<!--      </div>-->
+<!--      <div class="form-group">-->
+<!--        <label for="end-date">Journey End Date (auto-filled, editable)</label>-->
+<!--        <input type="date" id="end-date" name="journeyenddate" placeholder="dd - mm - yyyy" value="{{details.journeyenddate|default:''}}" />-->
+<!--        <div class="note">If source time ≥ destination time, defaults to next day.</div>-->
+<!--      </div>-->
+
+<!--      <div class="form-group">-->
+<!--        <label for="phone_no">Phone_No</label>-->
+<!--        <input type="tel" id="phone_no" name="phone_no" placeholder="9876543210" value="{{details.phone_no|default:''}}" />-->
+<!--          </div>-->
+<!--      <button class="btn">Find Co-Travellers</button>-->
+<!--    </div>-->
+<!--  </form>-->
+
+<!--<script>-->
+<!--const input = document.getElementById("source");-->
+<!--const hiddenInput = document.getElementById("source_id");-->
+<!--const suggestionList = document.getElementById("source-suggestions");-->
+
+<!--input.addEventListener("input", function() {-->
+<!--    const query = this.value.trim();-->
+
+<!--    if(query.length < 2){-->
+<!--        suggestionList.innerHTML = "";-->
+<!--        return;-->
+<!--    }-->
+
+<!--    fetch(`/stations/?q=${query}`)-->
+<!--        .then(res => res.json())-->
+<!--        .then(data => {-->
+<!--            suggestionList.innerHTML = "";-->
+<!--            data.forEach(station => {-->
+<!--                const li = document.createElement("li");-->
+<!--                li.textContent = station.name + " (" + station.code + ")";-->
+<!--                li.style.cursor = "pointer";-->
+<!--                li.onclick = () => {-->
+<!--                    input.value = station.name;-->
+<!--                    hiddenInput.value = station.id;-->
+<!--                    suggestionList.innerHTML = "";-->
+<!--                };-->
+<!--                suggestionList.appendChild(li);-->
+<!--            });-->
+<!--        });-->
+<!--});-->
+
+<!--// Optional: hide dropdown when clicking outside-->
+<!--document.addEventListener("click", function(e){-->
+<!--    if(!input.contains(e.target)){-->
+<!--        suggestionList.innerHTML = "";-->
+<!--    }-->
+<!--});-->
+<!--</script>-->
+
+<!--</body>-->
+<!--</html>-->
+
+
+
+<!--<style>-->
+<!--:root {-->
+<!--  &#45;&#45;bg: #eef2f7;-->
+<!--  &#45;&#45;card: #ffffff;-->
+<!--  &#45;&#45;primary: #4f46e5;-->
+<!--  &#45;&#45;secondary: #6366f1;-->
+<!--  &#45;&#45;text: #1f2937;-->
+<!--  &#45;&#45;muted: #6b7280;-->
+<!--  &#45;&#45;radius: 14px;-->
+<!--}-->
+
+<!--* {-->
+<!--  margin: 0;-->
+<!--  padding: 0;-->
+<!--  box-sizing: border-box;-->
+<!--  font-family: 'Inter', 'Segoe UI', sans-serif;-->
+<!--}-->
+
+<!--body {-->
+<!--  background: var(&#45;&#45;bg);-->
+<!--  min-height: 100vh;-->
+<!--  padding: 40px 15px;-->
+<!--  color: var(&#45;&#45;text);-->
+<!--}-->
+
+<!--/* Heading */-->
+<!--h1 {-->
+<!--  text-align: center;-->
+<!--  font-size: 2.4rem;-->
+<!--  margin-bottom: 30px;-->
+<!--  color: var(&#45;&#45;primary);-->
+<!--  animation: popIn 0.8s ease;-->
+<!--}-->
+
+<!--/* Card */-->
+<!--.form-container {-->
+<!--  max-width: 720px;-->
+<!--  margin: auto;-->
+<!--  background: var(&#45;&#45;card);-->
+<!--  padding: 35px;-->
+<!--  border-radius: var(&#45;&#45;radius);-->
+<!--  box-shadow:-->
+<!--    8px 8px 20px rgba(0,0,0,0.08),-->
+<!--   -8px -8px 20px rgba(255,255,255,0.9);-->
+<!--  animation: liftUp 0.9s ease;-->
+<!--}-->
+
+<!--/* Section title */-->
+<!--.form-section h2 {-->
+<!--  margin-bottom: 22px;-->
+<!--  font-size: 1.4rem;-->
+<!--  color: var(&#45;&#45;secondary);-->
+<!--  position: relative;-->
+<!--}-->
+
+<!--.form-section h2::after {-->
+<!--  content: "";-->
+<!--  width: 60px;-->
+<!--  height: 3px;-->
+<!--  background: var(&#45;&#45;secondary);-->
+<!--  display: block;-->
+<!--  margin-top: 6px;-->
+<!--  border-radius: 5px;-->
+<!--}-->
+
+<!--/* Inputs */-->
+<!--.form-group {-->
+<!--  margin-bottom: 22px;-->
+<!--}-->
+
+<!--label {-->
+<!--  display: block;-->
+<!--  font-size: 0.9rem;-->
+<!--  margin-bottom: 6px;-->
+<!--  color: var(&#45;&#45;muted);-->
+<!--}-->
+
+<!--input {-->
+<!--  width: 100%;-->
+<!--  padding: 14px 16px;-->
+<!--  border-radius: 12px;-->
+<!--  border: 1px solid #e5e7eb;-->
+<!--  background: #f9fafb;-->
+<!--  font-size: 0.95rem;-->
+<!--  transition: all 0.3s ease;-->
+<!--}-->
+
+<!--input:focus {-->
+<!--  outline: none;-->
+<!--  background: #fff;-->
+<!--  border-color: var(&#45;&#45;primary);-->
+<!--  box-shadow: 0 0 0 4px rgba(79,70,229,0.15);-->
+<!--  transform: scale(1.01);-->
+<!--}-->
+
+<!--/* Notes */-->
+<!--.note {-->
+<!--  font-size: 0.78rem;-->
+<!--  margin-top: 5px;-->
+<!--  color: var(&#45;&#45;muted);-->
+<!--}-->
+
+<!--/* Button */-->
+<!--.btn {-->
+<!--  width: 100%;-->
+<!--  padding: 15px;-->
+<!--  border-radius: 14px;-->
+<!--  border: none;-->
+<!--  background: linear-gradient(135deg, var(&#45;&#45;primary), var(&#45;&#45;secondary));-->
+<!--  color: white;-->
+<!--  font-size: 1rem;-->
+<!--  font-weight: 600;-->
+<!--  cursor: pointer;-->
+<!--  letter-spacing: 0.4px;-->
+<!--  transition: all 0.3s ease;-->
+<!--}-->
+
+<!--.btn:hover {-->
+<!--  transform: translateY(-3px);-->
+<!--  box-shadow: 0 12px 25px rgba(79,70,229,0.35);-->
+<!--}-->
+
+<!--/* Logout */-->
+<!--a {-->
+<!--  text-decoration: none;-->
+<!--  color: var(&#45;&#45;primary);-->
+<!--  font-weight: 600;-->
+<!--}-->
+
+<!--a:hover {-->
+<!--  text-decoration: underline;-->
+<!--}-->
+
+<!--/* Animations */-->
+<!--@keyframes liftUp {-->
+<!--  from {-->
+<!--    opacity: 0;-->
+<!--    transform: translateY(40px);-->
+<!--  }-->
+<!--  to {-->
+<!--    opacity: 1;-->
+<!--    transform: translateY(0);-->
+<!--  }-->
+<!--}-->
+
+<!--@keyframes popIn {-->
+<!--  from {-->
+<!--    opacity: 0;-->
+<!--    transform: scale(0.9);-->
+<!--  }-->
+<!--  to {-->
+<!--    opacity: 1;-->
+<!--    transform: scale(1);-->
+<!--  }-->
+<!--}-->
+
+<!--/* Mobile */-->
+<!--@media (max-width: 600px) {-->
+<!--  .form-container {-->
+<!--    padding: 25px;-->
+<!--  }-->
+<!--  h1 {-->
+<!--    font-size: 1.9rem;-->
+<!--  }-->
+<!--}-->
+<!--</style>-->
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', system-ui, sans-serif;
+}
+
+body{
+  min-height:100vh;
+  padding:40px 16px;
+  background:linear-gradient(135deg,#0f172a,#020617);
+  color:#e5e7eb;
+}
+
+/* Title */
+h1{
+  text-align:center;
+  font-size:2.4rem;
+  margin-bottom:35px;
+  letter-spacing:1.5px;
+  color:#38bdf8;
+  animation:fadeDown .8s ease;
+}
+
+
+/* Main container */
+.form-container{
+  max-width:820px;
+  margin:auto;
+  padding:36px;
+  border-radius:20px;
+  background:linear-gradient(145deg,#020617,#0f172a);
+  box-shadow:0 25px 50px rgba(0,0,0,.6);
+  animation:lift .9s ease;
+}
+
+/* Section */
+.form-section{
+  background:linear-gradient(135deg,#020617,#020617);
+  border:1px solid #1e293b;
+  padding:30px;
+  border-radius:18px;
+  position:relative;
+  overflow:hidden;
+}
+
+.form-section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(56,189,248,.12),transparent);
+  animation:shine 5s linear infinite;
+}
+
+.form-section h2{
+  font-size:1.4rem;
+  margin-bottom:25px;
+  color:#fb7185;
+  letter-spacing:1px;
+}
+
+/* Form groups */
+.form-group{
+  margin-bottom:22px;
+}
+
+/* Labels */
+label{
+  display:block;
+  margin-bottom:6px;
+  font-size:.85rem;
+  color:#94a3b8;
+}
+
+/* Inputs */
+input{
+  width:100%;
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px solid #1e293b;
+  background:#020617;
+  color:#e5e7eb;
+  font-size:.95rem;
+  transition:.3s ease;
+}
+
+input::placeholder{
+  color:#64748b;
+}
+
+input:focus{
+  outline:none;
+  border-color:#38bdf8;
+  box-shadow:0 0 0 3px rgba(56,189,248,.25);
+  transform:translateY(-1px);
+}
+
+/* Notes */
+.note{
+  font-size:.75rem;
+  margin-top:4px;
+  color:#94a3b8;
+}
+
+/* Button */
+.btn{
+  margin-top:16px;
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg,#38bdf8,#fb7185);
+  color:#020617;
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.3s ease;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 35px rgba(251,113,133,.5);
+}
+
+/* Links */
+a{
+  color:#38bdf8;
+  font-weight:600;
+  text-decoration:none;
+}
+
+a:hover{
+  text-decoration:underline;
+}
+
+/* Animations */
+@keyframes lift{
+  from{opacity:0; transform:translateY(35px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes shine{
+  from{transform:translateX(-100%);}
+  to{transform:translateX(100%);}
+}
+
+/* Mobile */
+@media(max-width:600px){
+  h1{font-size:2rem;}
+  .form-container{padding:24px;}
+}
+    /* ===== Fix date & time picker visibility ===== */
+
+/* Input text */
+input[type="date"],
+input[type="time"],
+input[type="tel"],
+input[type="text"]{
+  color:#e5e7eb;
+}
+
+/* Calendar & clock icons (Chrome / Edge) */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator{
+  filter: invert(1);
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+/* Remove default dark autofill background */
+input:-webkit-autofill{
+  -webkit-text-fill-color:#e5e7eb;
+  box-shadow: 0 0 0px 1000px #020617 inset;
+}
+
+/* Firefox fix */
+input[type="date"],
+input[type="time"]{
+  color-scheme: light;
+}
+
+</style>
+
+
+<body>
+
+  <h1>Travel With</h1>
+  <div class="form-container">
+  {% if user.is_authenticated %}
+  <h2>
+    <a href="{% url 'logout' %}">Logout</a>
+</h2>
+  </div>
+  <form class="form-container" method="POST"  action="{% url 'editprof' %}">
+      {% csrf_token %}
+    <!-- Journey Details -->
+    <div class="form-section">
+      <h2>Journey Details</h2>
+      <div class="form-group">
+        <label for="source_id">Source Station</label>
+<!--          <input type="text" id="source" placeholder="Source Station">-->
+          <input type="text" id="source_id" name="sourcestation" placeholder="Type to search e.g. Jaipur" required autocomplete="on" value="{{details.sourcestation|default:''}}"/>
+<!--<ul id="source-suggestions" style="border:1px solid #ccc; max-height:150px; overflow:auto;"></ul>-->
+      </div>
+      <div class="form-group">
+        <label for="destination">Destination Station</label>
+        <input type="text" id="destination" name="destinationstation" placeholder="Type to search e.g. New Delhi" value="{{details.destinationstation|default:''}}"/>
+      </div>
+      <div class="form-group">
+        <label for="train">Train Number</label>
+        <input type="text" id="train" name="train_no" placeholder="e.g. 12980" value="{{details.train_no|default:''}}" />
+        <div class="note">Leave empty if you don’t know. Matching still works.</div>
+      </div>
+      <div class="form-group">
+        <label for="journey-date">Journey Date</label>
+        <input type="date" id="journey-date" name="journeystartdate" placeholder="dd - mm - yyyy" value="{{details.journeystartdate|default:''}}" />
+      </div>
+      <div class="form-group">
+        <label for="reach-time">Time you will reach source station</label>
+        <input type="time" id="reach-time" name="arrivaltime" placeholder="-- : --"value="{{details.arrivaltime|default:''}}" />
+        <div class="note">Matches people reaching around the same time.</div>
+      </div>
+      <div class="form-group">
+        <label for="arrival-time">Arrival time at destination station</label>
+        <input type="time" id="arrival-time" name="destinationtime" placeholder="-- : --" value="{{details.destinationtime|default:''}}"/>
+        <div class="note">Used for auto-rickshaw sharing matches.</div>
+      </div>
+      <div class="form-group">
+        <label for="end-date">Journey End Date (auto-filled, editable)</label>
+        <input type="date" id="end-date" name="journeyenddate" placeholder="dd - mm - yyyy" value="{{details.journeyenddate|default:''}}" />
+        <div class="note">If source time ≥ destination time, defaults to next day.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone_no">Phone_No</label>
+        <input type="tel" id="phone_no" name="phone_no" placeholder="9876543210" value="{{details.phone_no|default:''}}" />
+          </div>
+      <button class="btn">Find Co-Travellers</button>
+    </div>
+  </form>
+  {% else %}
+  <div class="form-container">
+      <h2>You are not logged in </h2>
+      <br>
+  <a href="{% url 'login' %}">Login now</a>
+  {%endif%}
+   </div>
+
+</body>
