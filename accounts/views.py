@@ -81,22 +81,6 @@ def register(request):
       return redirect('register')
  else:
      return render(request,'register.html')
-@login_required
-def auto_match(request):
-    my_journey=Userdetails.objects.get(user=request.user)
-    arrival_datetime=datetime.combine(
-        my_journey.journeystartdate,
-        my_journey.arrivaltime
-    )
-    matches = Userdetails.objects.filter(
-        Q( train_no=my_journey.train_no,
-           journeystartdate=my_journey.journeystartdate,
-           )).exclude(user=request.user)
-    near=Userdetails.objects.filter(
-        Q( sourcestation=my_journey.sourcestation,
-           journeystartdate=my_journey.journeystartdate,
-           arrivaltime__range=((arrival_datetime - timedelta(minutes=50)).time(),(arrival_datetime + timedelta(minutes=50)).time()))).exclude(user=request.user)
-    return render(request,'auto_match.html',{'my_journey':my_journey,'matches':matches,'near':near})
 
 
 def login(request):
@@ -119,6 +103,22 @@ def post(request,pk):
     return render(request,'post.html',{'pk':pk})
 
 
+@login_required
+def auto_match(request):
+    my_journey=Userdetails.objects.get(user=request.user)
+    arrival_datetime=datetime.combine(
+        my_journey.journeystartdate,
+        my_journey.arrivaltime
+    )
+    matches = Userdetails.objects.filter(
+        Q( train_no=my_journey.train_no,
+           journeystartdate=my_journey.journeystartdate,
+           )).exclude(user=request.user)
+    near=Userdetails.objects.filter(
+        Q( sourcestation=my_journey.sourcestation,
+           journeystartdate=my_journey.journeystartdate,
+           arrivaltime__range=((arrival_datetime - timedelta(minutes=50)).time(),(arrival_datetime + timedelta(minutes=50)).time()))).exclude(user=request.user)
+    return render(request,'auto_match.html',{'my_journey':my_journey,'matches':matches,'near':near})
 
 @login_required
 def editprof(request):
